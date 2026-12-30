@@ -6,14 +6,15 @@ Web-App für die Spielleitung von Werwölfe mit einer Schulklasse, auf Deutsch o
 
 - 5 bis 40 Mitspielende, mit Empfehlung für die Zahl der Werwölfe
 - Sonderrollen: Seher:in, Hexe:r, Heiler:in, Bürgermeister:in, dazu wahlweise Jäger:in und Amor
-- Namen werden beim Aufwecken in der ersten Nacht eingetragen, Dorfbewohner:innen können ohne Namen bleiben
+- Klassen anlegen und im Browser speichern, fehlende Schüler:innen vor dem Start abwählen
+- Ohne Klasse: Namen werden beim Aufwecken in der ersten Nacht eingetragen, Dorfbewohner:innen können ohne Namen bleiben
 - Vorlesetexte, Timer, Stimmenzählung, Verlauf und Siegprüfung
 - Zurück-Knopf und Korrektur von Hand
 - Funktioniert nach dem ersten Laden auch offline
 
 ## Datenschutz
 
-Namen und Spielstand bleiben im Browser des Geräts (`localStorage`). Die App sendet sie nirgendwohin und lädt nichts von fremden Servern, auch die Schriften liegen im Repo.
+Namen und Spielstand bleiben im Browser des Geräts (`localStorage`). Das gilt auch für gespeicherte Klassen. Die App sendet sie nirgendwohin und lädt nichts von fremden Servern, auch die Schriften liegen im Repo.
 
 ## Veröffentlichen mit GitHub Pages
 
@@ -21,7 +22,7 @@ Namen und Spielstand bleiben im Browser des Geräts (`localStorage`). Die App se
 2. Unter **Source** „Deploy from a branch“ wählen, dann `main` und `/ (root)`.
 3. Speichern. Nach kurzer Zeit zeigt die Seite dort die Adresse an.
 
-Auf dem Handy lässt sich die App über „Zum Home-Bildschirm“ ablegen.
+Auf dem Handy lässt sich die App über „Zum Home-Bildschirm“ ablegen. Auf iPhone und iPad ist das für gespeicherte Klassen wichtig: Safari kann Daten normaler Webseiten löschen, wenn sie sieben Tage lang nicht benutzt wurden.
 
 ## Lokal starten
 

@@ -41,7 +41,8 @@ header .in{position:absolute;inset:14px 0 auto}header h1{font-size:25px}#sub{fon
 .o{display:flex;gap:12px;align-items:center;text-align:left;font-weight:500;padding:12px}.o b{display:block}.o span{line-height:1.25}.o .ic{width:34px;height:34px}
 .o[aria-pressed=true]{background:var(--say);color:var(--on);border-color:var(--say)}.o[aria-pressed=false]{opacity:.75}
 .pot{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.pot button{min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:18px;line-height:1.2}.pot .ic{width:32px;height:32px}.pot [aria-pressed=true]{background:var(--say);color:var(--on);border-color:var(--say);box-shadow:0 0 0 3px var(--go)}.pot button:disabled{opacity:.35;filter:grayscale(1)}.ok{background:#8ed29a;color:#08240f}
-.nf{display:block;font-weight:700;margin:12px 0 4px}.ri{width:100%;max-width:460px;display:block}.nr{margin-top:4px;flex-wrap:nowrap;max-width:560px}.nr input{flex:1}.wide{grid-column:span 2}input::placeholder{color:var(--dim)}summary{cursor:pointer;font-weight:700;padding:12px 0;font-size:19px}details{margin-top:14px}dialog input{width:100%;display:block;margin-top:4px}
+.at{border-width:2px;border-color:var(--say)}.at.off{border-style:dashed;border-color:var(--line);background:none}.at.off span{text-decoration:line-through;color:var(--dim)}.new{border-style:dashed}dialog textarea{margin-top:4px;min-height:200px}dialog{max-height:92vh;overflow:auto}dialog .res{font-size:17px}
+.nf{display:block;font-weight:700;margin:12px 0 4px}.ri{width:100%;max-width:460px;display:block}.nr{margin-top:4px;flex-wrap:nowrap;max-width:560px}.nr input{flex:1}.wide{grid-column:span 2}input::placeholder{color:var(--dim)}dialog input{width:100%;display:block;margin-top:4px}
 textarea{width:100%;min-height:150px;font-size:17px}#clock{font:600 44px/1 "Grenze Gotisch",serif;min-width:2.6em}#clock.end{color:var(--go)}
 .two2{display:grid;gap:0 36px}@media(min-width:760px){.two2{grid-template-columns:1fr 1fr}}
 </style>
@@ -71,7 +72,9 @@ const L={
 de:{ttl:'Werwölfe',an:'Dorfbewohner:in',ans:'Dorf ohne Namen',pers:k=>k===1?'eine Person':['zwei','drei','vier'][k-2]?['zwei','drei','vier'][k-2]+' Personen':k+' Personen',lovP:'Verliebte Person',protP:'Beschützte Person',vicP:'Opfer der Werwölfe',card:r=>`Die Karte zeigt: ${r}.`,nameOf:'Name',add:'Person aus dem Dorf mit Namen auswählen (freiwillig)',addb:'Hinzufügen',tap:'Oder antippen',blank:k=>`Weiter, ${k} ohne Namen`,later:'Weiter, später wählen',vn:'Zum Zählen braucht jede Person einen Namen. Trage unten ein, wer noch fehlt.',wolf:'Werwolf',wolves:'Werwölfe',seer:'Seher:in',witch:'Hexe:r',healer:'Heiler:in',mayor:'Bürgermeister:in',hunter:'Jäger:in',amor:'Amor',vill:'Dorf',
  d:{seer:'Kommt zuletzt dran: Erfährt jede Nacht, ob eine Person Werwolf ist',witch:'Ein Heiltrank, ein Gifttrank; nach den Werwölfen dran',healer:'Schützt jede Nacht eine Person; vor den Werwölfen dran',mayor:'Entscheidet bei Gleichstand; zusätzlich zur eigenen Rolle',hunter:'Reißt beim Ausscheiden jemanden mit',amor:'Verbindet in der ersten Nacht zwei Personen'},
  setup:'Neue Runde',lang:'Sprache',how:'Wie viele spielen mit?',howw:'Wie viele Werwölfe?',rec:(w,a,b)=>`Empfohlen: ${w}, also etwa ein Viertel. Mit der jetzigen Wahl dauert es ungefähr ${a} bis ${b} Runden. Mehr Werwölfe machen das Spiel kürzer.`,reset:'Empfehlung nehmen',roles:'Welche Sonderrollen?',
- cards:'Diese Karten austeilen',names:'Ganze Namensliste eintragen (freiwillig)',nh:'Nur nötig, wenn du alle zum Antippen haben willst. Nach Werwölfen und Sonderrollen wirst du in der ersten Nacht einzeln gefragt. Eine Zeile pro Person. Namen bleiben nur in diesem Browser gespeichert.',use:'Anzahl aus der Liste übernehmen',reveal:'Karte beim Ausscheiden zeigen',rh:'Aus: Auch ausgeschiedene Sonderrollen werden nachts weiter aufgerufen, damit niemand etwas merkt.',start:'Spiel starten',
+ cards:'Diese Karten austeilen',cls:'Welche Klasse spielt?',cn:'Ohne Klasse',cnew:'Neue Klasse anlegen',cedit:'Klasse bearbeiten',cinfo:k=>`${k} Namen gespeichert. Wer heute fehlt, wählst du im nächsten Schritt ab.`,cnone:'Lege eine Klasse an, dann kannst du später alle Namen antippen. Ohne Klasse trägst du nur Werwölfe und Sonderrollen in der ersten Nacht ein.',known:'Aus der letzten Runde gemerkt',ksave:'Als Klasse speichern',kforget:'Namen vergessen',
+ gname:'Name der Klasse oder Gruppe',gph:'zum Beispiel 10a',glist:'Alle Namen, eine Zeile pro Person',gcount:k=>`${k} ${k===1?'Name':'Namen'}`,gsave:'Speichern',gdel:'Klasse löschen',gsure:'Wirklich löschen?',gwhere:'Klassen werden nur in diesem Browser gespeichert.',ge:{name:'Gib der Klasse noch einen Namen.',same:n=>`Eine Klasse mit dem Namen ${n} gibt es schon.`,few:'Trag mindestens 5 Namen ein.',many:'Mehr als 40 Namen gehen leider nicht.',dup:n=>`${n} steht doppelt in der Liste. Ergänze zum Beispiel den ersten Buchstaben des Nachnamens.`,store:'Dein Browser lässt das Speichern gerade nicht zu.'},
+ pres:'Wer ist heute da?',presh:'Alle sind ausgewählt. Tippe auf die Namen, die heute fehlen.',presc:(a,n)=>`${a} von ${n} sind da`,presall:'Alle sind da',absent:'fehlt',check:'Weiter: Wer ist da?',five:'Es müssen mindestens 5 Personen mitspielen.',reveal:'Karte beim Ausscheiden zeigen',rh:'Aus: Auch ausgeschiedene Sonderrollen werden nachts weiter aufgerufen, damit niemand etwas merkt.',start:'Spiel starten',
  tooMany:'Zu viele Rollen für diese Gruppe. Nimm weniger Werwölfe oder Sonderrollen.',
  back:'Zurück',next:'Weiter',read:'Vorlesen',night:'Nacht',day:'Tag',left:n=>`Noch ${n} auswählen`,none:'Niemand',
  as:{wolf:'Wer hat eine Werwolf-Karte?',x:r=>`Wer ist ${r}?`,mayor:'Wer ist Bürgermeister:in?'},
@@ -94,11 +97,13 @@ de:{ttl:'Werwölfe',an:'Dorfbewohner:in',ans:'Dorf ohne Namen',pers:k=>k===1?'ei
  why:{w:'von den Werwölfen gefressen',p:'vergiftet',v:'vom Dorf gewählt',h:'vom letzten Schuss getroffen',l:'aus Liebeskummer',m:'von Hand geändert',s:'mit dem Heiltrank gerettet',b:'angegriffen, aber beschützt'},
  win:{V:['Das Dorf gewinnt','Alle Werwölfe sind ausgeschieden. Das Dorf ist gerettet.'],W:['Die Werwölfe gewinnen','Die Werwölfe sind nun mindestens so viele wie alle anderen.'],L:['Die Liebenden gewinnen','Nur die beiden Verliebten sind übrig.'],N:['Niemand gewinnt','Es ist niemand mehr übrig.']},
  on:'Trotzdem weiterspielen',again:'Neue Runde mit dieser Gruppe',over:'Übersicht',alive:(a,n)=>`${a} von ${n} sind noch dabei`,hide:'Rollen verdecken',show:'Rollen zeigen',log:'Verlauf',nolog:'Noch ist niemand ausgeschieden.',lov:'verliebt',
- edit:'Hier kannst du etwas von Hand ändern.',role:'Rolle',st:'Status',in:'Dabei',outt:'Ausgeschieden',mk:'Amt',mno:'Kein Amt',close:'Fertig',quit:'Neu starten',rq:'Neu starten?',rk:'Neues Spiel, gleiche Gruppe',rkh:'Anzahl, Sonderrollen und Namen bleiben. Eingetragene Rollen und Verlauf werden gelöscht.',ra:'Alles löschen, auch Namen',rc:'Abbrechen',pot:(h,p)=>`Heiltrank ${h?'verfügbar':'verbraucht'}, Gifttrank ${p?'verfügbar':'verbraucht'}`,and:' und '},
+ edit:'Hier kannst du etwas von Hand ändern.',role:'Rolle',st:'Status',in:'Dabei',outt:'Ausgeschieden',mk:'Amt',mno:'Kein Amt',close:'Fertig',quit:'Neu starten',rq:'Neu starten?',rk:'Neues Spiel, gleiche Gruppe',rkh:'Klasse, Sonderrollen und Namen bleiben. Eingetragene Rollen und Verlauf werden gelöscht.',ra:'Alles zurücksetzen (gespeicherte Klassen bleiben)',rc:'Abbrechen',pot:(h,p)=>`Heiltrank ${h?'verfügbar':'verbraucht'}, Gifttrank ${p?'verfügbar':'verbraucht'}`,and:' und '},
 en:{ttl:'Werewolves',an:'Villager',ans:'Villagers without names',pers:k=>k===1?'one person':(['two','three','four'][k-2]||k)+' people',lovP:'Person in love',protP:'Protected person',vicP:'Werewolves’ victim',card:r=>`The card shows: ${r}.`,nameOf:'Name',add:'Choose a villager by name (optional)',addb:'Add',tap:'Or tap a name',blank:k=>`Next, ${k} without a name`,later:'Next, choose later',vn:'To count votes, each person needs a name. Add anyone who is missing below.',wolf:'Werewolf',wolves:'Werewolves',seer:'Seer',witch:'Witch',healer:'Healer',mayor:'Mayor',hunter:'Hunter',amor:'Cupid',vill:'Villager',
  d:{seer:'Goes last: learns each night if one person is a werewolf',witch:'One healing and one poison potion; acts after the wolves',healer:'Protects one person each night; acts before the wolves',mayor:'Decides when a vote is tied; in addition to their own role',hunter:'Takes someone with them when they are out',amor:'Makes two people fall in love on the first night'},
  setup:'New game',lang:'Language',how:'How many players?',howw:'How many werewolves?',rec:(w,a,b)=>`Recommended: ${w}, about a quarter. With your current choice, expect roughly ${a} to ${b} rounds. More werewolves make the game shorter.`,reset:'Use recommendation',roles:'Which special roles?',
- cards:'Hand out these cards',names:'Enter a full list of names (optional)',nh:'Only needed if you want to tap everyone. You will be asked for the werewolves and special roles during the first night. One name per line. Names are only stored in this browser.',use:'Use the list for the number of players',reveal:'Show the card when a player is out',rh:'Off: special roles that are out are still called at night, so nobody notices.',start:'Start the game',
+ cards:'Hand out these cards',cls:'Which class is playing?',cn:'No class',cnew:'Add a new class',cedit:'Edit class',cinfo:k=>`${k} names saved. You can remove anyone who is absent in the next step.`,cnone:'Add a class and you can tap all the names later. Without a class, you only enter the werewolves and special roles during the first night.',known:'Remembered from the last game',ksave:'Save as a class',kforget:'Forget names',
+ gname:'Name of the class or group',gph:'for example 10a',glist:'All names, one per line',gcount:k=>`${k} ${k===1?'name':'names'}`,gsave:'Save',gdel:'Delete class',gsure:'Really delete?',gwhere:'Classes are only stored in this browser.',ge:{name:'Please give the class a name.',same:n=>`There is already a class called ${n}.`,few:'Enter at least 5 names.',many:'Sorry, 40 names is the maximum.',dup:n=>`${n} is in the list twice. Add the first letter of the last name, for example.`,store:'Your browser is not allowing data to be saved right now.'},
+ pres:'Who is here today?',presh:'Everyone is selected. Tap the names of those who are absent.',presc:(a,n)=>`${a} of ${n} are here`,presall:'Everyone is here',absent:'absent',check:'Next: Who is here?',five:'You need at least 5 players.',reveal:'Show the card when a player is out',rh:'Off: special roles that are out are still called at night, so nobody notices.',start:'Start the game',
  tooMany:'Too many roles for this group. Choose fewer werewolves or special roles.',
  back:'Back',next:'Next',read:'Read aloud',night:'Night',day:'Day',left:n=>`Choose ${n} more`,none:'Nobody',
  as:{wolf:'Who has a werewolf card?',x:r=>`Who is the ${r}?`,mayor:'Who is the mayor?'},
@@ -121,13 +126,17 @@ en:{ttl:'Werewolves',an:'Villager',ans:'Villagers without names',pers:k=>k===1?'
  why:{w:'eaten by the werewolves',p:'poisoned',v:'voted out by the village',h:'hit by the last shot',l:'died of a broken heart',m:'changed by hand',s:'saved with the healing potion',b:'attacked but protected'},
  win:{V:['The village wins','All the werewolves are out. The village is safe.'],W:['The werewolves win','There are now at least as many werewolves as other players.'],L:['The lovers win','Only the two lovers are left.'],N:['Nobody wins','There is nobody left.']},
  on:'Keep playing anyway',again:'New game with this group',over:'Overview',alive:(a,n)=>`${a} of ${n} still in the game`,hide:'Hide roles',show:'Show roles',log:'History',nolog:'Nobody is out yet.',lov:'in love',
- edit:'You can correct things by hand here.',role:'Role',st:'Status',in:'In the game',outt:'Out',mk:'Office',mno:'No office',close:'Done',quit:'Restart',rq:'Restart?',rk:'New game, same group',rkh:'Number of players, special roles and names stay. The roles you entered and the history are deleted.',ra:'Delete everything, names too',rc:'Cancel',pot:(h,p)=>`Healing potion ${h?'available':'used'}, poison ${p?'available':'used'}`,and:' and '}
+ edit:'You can correct things by hand here.',role:'Role',st:'Status',in:'In the game',outt:'Out',mk:'Office',mno:'No office',close:'Done',quit:'Restart',rq:'Restart?',rk:'New game, same group',rkh:'The class, special roles and names stay. The roles you entered and the history are deleted.',ra:'Reset everything (saved classes stay)',rc:'Cancel',pot:(h,p)=>`Healing potion ${h?'available':'used'}, poison ${p?'available':'used'}`,and:' and '}
 };
-const fresh=()=>({lang:'de',n:24,w:null,opt:{seer:true,witch:true,healer:true,mayor:true,hunter:false,amor:false},reveal:true,hide:false,step:'setup',ri:0,r:1,role:[],dead:[],lovers:[],mayor:null,noMayor:false,heal:true,poi:true,prot:null,lastProt:null,vic:null,sel:[],hl:false,votes:[],cm:false,news:[],pend:[],then:'',win:null,force:false,log:[],names:[],inp:[],inpI:[],ask:'',pm:false,saved:null,psn:null,t:0});
+const fresh=()=>({lang:'de',n:24,w:null,opt:{seer:true,witch:true,healer:true,mayor:true,hunter:false,amor:false},reveal:true,hide:false,step:'setup',ri:0,r:1,role:[],dead:[],lovers:[],mayor:null,noMayor:false,heal:true,poi:true,prot:null,lastProt:null,vic:null,sel:[],hl:false,votes:[],cm:false,news:[],pend:[],then:'',win:null,force:false,log:[],names:[],inp:[],inpI:[],gid:null,abs:[],ask:'',pm:false,saved:null,psn:null,t:0});
 const norm=o=>{const q={...fresh(),...o};if(q.step==='assign')q.step='setup';return q};
 let s=fresh(),hist=[],tm=0;
 try{const v=JSON.parse(localStorage.getItem('ww-klasse')||'null');if(v){s=norm(v.s);hist=v.hist||[];if(v.names)s.names=v.names}}catch(e){}
 let T=L[s.lang];
+let G=[];try{const v=JSON.parse(localStorage.getItem('ww-gruppen')||'[]');if(Array.isArray(v))G=v}catch(e){}
+const grp=()=>G.find(g=>g.id===s.gid),here=()=>grp().names.filter(x=>!s.abs.includes(x)),syncN=()=>{const g=grp();if(g)s.n=here().length};
+if(s.step==='present'&&!grp())s.step='setup';
+if(s.step==='setup'||s.step==='present')syncN();
 /* ---- Regeln ---- */
 const base=i=>s.names[i]||(s.role[i]&&s.role[i]!=='vill'?T[s.role[i]]+(s.role[i]==='wolf'?' '+(ids().filter(j=>s.role[j]==='wolf').indexOf(i)+1):''):s.mayor===i?T.mayor:T.an);
 const nm=i=>!s.names[i]&&s.role[i]==='vill'&&s.mayor!==i?(s.prot===i?T.protP:s.vic===i?T.vicP:s.lovers.includes(i)?T.lovP:base(i)):base(i),nmE=i=>esc(nm(i)),baseE=i=>esc(base(i)),pubE=i=>esc(s.names[i]||T.pers(1)),cap=t=>t[0].toUpperCase()+t.slice(1);
@@ -179,7 +188,8 @@ function next(){
   const pl=s.step==='ask'?place():0;if(pl===null)return;
   hist.push(JSON.stringify(s));if(hist.length>80)hist.shift();
   const k=s.step,x=s.sel[0]??null;
-  if(k==='setup'){s={...s,role:Array(s.n).fill('vill'),dead:Array(s.n).fill(null),ri:0,r:1,lovers:[],mayor:null,noMayor:false,heal:true,poi:true,prot:null,lastProt:null,vic:null,saved:null,psn:null,news:[],pend:[],log:[],win:null,force:false};hist=hist.slice(-1);go('sleep')}
+  if(k==='setup'&&grp()){s.names=[];syncN();go('present')}
+  else if(k==='setup'||k==='present'){if(k==='present')s.names=here();s={...s,role:Array(s.n).fill('vill'),dead:Array(s.n).fill(null),ri:0,r:1,lovers:[],mayor:null,noMayor:false,heal:true,poi:true,prot:null,lastProt:null,vic:null,saved:null,psn:null,news:[],pend:[],log:[],win:null,force:false};hist=hist.slice(k==='present'?-2:-1);go('sleep')}
   else if(NIGHT.includes(k)){
     if(k==='ask'){s.names=pl.nn;pl.out.forEach(i=>s.role[i]=s.ask)}
     if(k==='amor'&&s.sel.length===2)s.lovers=[...s.sel];if(k==='healer'){s.prot=x}if(k==='wolf')s.vic=x;
@@ -193,7 +203,7 @@ function next(){
   else if(k==='heir'){s.mayor=x;s.noMayor=x==null;after()}
   else if(k==='vote'){s.news=[];s.pend=[];kill(x,'v');s.then='night';go('verdict')}
   else if(k==='hunt'){s.news=[];kill(x,'h');if(s.news.length)go('verdict');else after()}
-  else if(k==='end'){const o=s;s={...fresh(),lang:o.lang,n:o.n,w:o.w,opt:o.opt,reveal:o.reveal,hide:o.hide,names:o.names.filter(Boolean)};hist=[]}
+  else if(k==='end'){const o=s;s={...fresh(),lang:o.lang,n:o.n,w:o.w,opt:o.opt,reveal:o.reveal,hide:o.hide,gid:o.gid,abs:o.abs,names:G.some(g=>g.id===o.gid)?[]:o.names.filter(Boolean)};syncN();hist=[]}
   save(1);
 }
 /* ---- Darstellung ---- */
@@ -206,20 +216,45 @@ const limit=()=>s.step==='amor'?2:1;
 const tieL=()=>{const c={};s.votes.forEach(i=>c[i]=(c[i]||0)+1);const m=Math.max(0,...Object.values(c));return{c,l:m?Object.keys(c).filter(i=>c[i]===m).map(Number):[]}};
 let clk=0,mins=3;
 const fmt=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
+const stepper=(k,n,a,b)=>`<div class="row"><button class="sq" data-${k}="-1" ${n<=a?'disabled':''} aria-label="−">−</button><span class="big">${n}</span><button class="sq" data-${k}="1" ${n>=b?'disabled':''} aria-label="+">+</button></div>`;
+const wolves=()=>`<h3>${T.howw}</h3>${stepper('w',W(),1,Math.max(1,Math.ceil(s.n/2)-1))}`;
+const recom=()=>`<p class="hint">${T.rec(rec(),Math.max(1,Math.ceil((s.n-2*W())/2)),Math.ceil((s.n-1)/2))}</p>${W()!==rec()?`<button data-rec>${T.reset}</button>`:''}`;
+function cards(){
+  const w=W(),sp=roles().filter(k=>k!=='wolf'&&k!=='mayor'),v=s.n-w-sp.length,bad=s.n<5?T.five:v<1||w*2>=s.n?T.tooMany:'';
+  return`<h3>${T.cards}</h3>${bad?`<div class="res" data-bad>${bad}</div>`:`<p style="font-size:20px">${[`${w} × ${w>1?T.wolves:T.wolf}`,...sp.map(k=>`1 × ${T[k]}`),`${v} × ${T.vill}`].join(', ')}</p>`}`;
+}
 function setup(){
-  const w=W(),sp=roles().filter(k=>k!=='wolf'&&k!=='mayor'),v=s.n-w-sp.length,bad=v<1||w*2>=s.n;
-  const step=(k,n,a,b)=>`<div class="row"><button class="sq" data-${k}="-1" ${n<=a?'disabled':''} aria-label="−">−</button><span class="big">${n}</span><button class="sq" data-${k}="1" ${n>=b?'disabled':''} aria-label="+">+</button></div>`;
+  const g=grp(),kn=s.names.filter(Boolean);
   return`<h2>${T.setup}</h2><h3>${T.lang}</h3><div class="row seg"><button data-lang="de" aria-pressed="${s.lang==='de'}">Deutsch</button><button data-lang="en" aria-pressed="${s.lang==='en'}">English</button></div>
-  <div class="two2"><div><h3>${T.how}</h3>${step('n',s.n,5,40)}</div><div><h3>${T.howw}</h3>${step('w',w,1,Math.max(1,Math.ceil(s.n/2)-1))}</div></div>
-  <p class="hint">${T.rec(rec(),Math.max(1,Math.ceil((s.n-2*w)/2)),Math.ceil((s.n-1)/2))}</p>${w!==rec()?`<button data-rec>${T.reset}</button>`:''}
+  <h3>${T.cls}</h3><div class="row seg"><button data-gid="" aria-pressed="${!g}">${T.cn}</button>${G.map(x=>`<button data-gid="${esc(x.id)}" aria-pressed="${g===x}">${esc(x.name)}</button>`).join('')}<button data-gnew class="new">+ ${T.cnew}</button></div>
+  <p class="hint">${g?T.cinfo(g.names.length):T.cnone}</p>${g?`<button data-gedit>${T.cedit}</button>`:kn.length?`<p><b>${T.known}:</b> ${kn.map(esc).join(', ')}</p><div class="row"><button data-gknown>${T.ksave}</button><button data-gforget>${T.kforget}</button></div>`:''}
+  ${g?'':`<div class="two2"><div><h3>${T.how}</h3>${stepper('n',s.n,5,40)}</div><div>${wolves()}</div></div>${recom()}`}
   <h3>${T.roles}</h3><div class="opt">${OPT.map(k=>`<button class="o" data-opt="${k}" aria-pressed="${s.opt[k]}">${ic(k)}<span><b>${T[k]}</b>${T.d[k]}</span></button>`).join('')}</div>
-  <h3>${T.cards}</h3>${bad?`<div class="res">${T.tooMany}</div>`:`<p style="font-size:20px">${[`${w} × ${w>1?T.wolves:T.wolf}`,...sp.map(k=>`1 × ${T[k]}`),`${v} × ${T.vill}`].join(', ')}</p>`}
-  <div class="opt"><button class="o" data-rev aria-pressed="${s.reveal}">${ic('vill')}<span><b>${T.reveal}</b>${T.rh}</span></button></div>
-  <details ${s.names.length?'open':''}><summary>${T.names}</summary><p class="dim">${T.nh}</p><textarea id="names" aria-label="${T.names}" autocomplete="off" spellcheck="false">${esc(s.names.filter(Boolean).join('\n'))}</textarea><div class="row"><button data-use>${T.use}</button></div></details>`;
+  <div class="opt" style="margin-top:8px"><button class="o" data-rev aria-pressed="${s.reveal}">${ic('vill')}<span><b>${T.reveal}</b>${T.rh}</span></button></div>${g?'':cards()}`;
+}
+function present(){
+  const g=grp();return`<h2>${T.pres}</h2><p class="hint">${T.presh}</p><div class="row"><b style="font-size:21px">${esc(g.name)}: ${T.presc(s.n,g.names.length)}</b>${s.abs.length?`<button data-all>${T.presall}</button>`:''}</div>
+  <div class="g">${g.names.map((x,i)=>{const on=!s.abs.includes(x);return`<button class="c at ${on?'':'off'}" data-ab="${i}" aria-pressed="${on}"><span>${esc(x)}</span>${on?'':`<small>${T.absent}</small>`}</button>`}).join('')}</div>${wolves()}${recom()}${cards()}`;
+}
+/* Klassen verwalten: eigener Speicherplatz, unabhängig vom Spielstand */
+const lines=t=>{t=t.trim();const l=(t.includes('\n')?t.split('\n'):t.split(/[,;]/)).map(x=>x.trim().replace(/\s+/g,' ').slice(0,40)).filter(Boolean);return l};
+function editor(g,names){
+  $('dlg').innerHTML=`<h2>${g?T.cedit:T.cnew}</h2><label>${T.gname}<input id="g-name" maxlength="30" autocomplete="off" placeholder="${T.gph}" value="${esc(g?g.name:'')}"></label><label>${T.glist}<textarea id="g-list" autocomplete="off" spellcheck="false">${esc((g?g.names:names||[]).join('\n'))}</textarea></label><p class="dim"><span id="g-n"></span>. ${T.gwhere}</p><div class="res" id="g-err" role="alert" hidden></div><button class="go" data-gsave="${g?esc(g.id):''}">${T.gsave}</button>${g?`<button data-gdel="${esc(g.id)}">${T.gdel}</button>`:''}<button data-close>${T.rc}</button>`;
+  $('g-n').textContent=T.gcount(lines($('g-list').value).length);$('dlg').showModal();if(!g)$('g-name').focus();
+}
+function store(g){try{localStorage.setItem('ww-gruppen',JSON.stringify(g));G=g;return true}catch(e){return false}}
+function saveGroup(id){
+  const name=$('g-name').value.trim(),l=lines($('g-list').value),low=l.map(x=>x.toLowerCase()),d=l.find((x,i)=>low.indexOf(low[i])!==i),er=T.ge;
+  let e=!name?er.name:G.some(g=>g.id!==id&&same(g.name,name))?er.same(name):l.length<5?er.few:l.length>40?er.many:d?er.dup(d):'';
+  if(!e){const g={id:id||'g'+Date.now().toString(36),name,names:l};
+    if(store((id?G.map(x=>x.id===id?g:x):[...G,g]).sort((a,b)=>a.name.localeCompare(b.name,'de',{numeric:true})))){s.abs=id===s.gid?s.abs.filter(x=>l.includes(x)):[];s.gid=g.id;s.names=[];s.w=null;syncN();try{navigator.storage?.persist?.().catch(()=>{})}catch(_){}$('dlg').close();return save()}
+    e=er.store}
+  $('g-err').textContent=e;$('g-err').hidden=false;
 }
 function main(){
   const k=s.step,a=alive();
   if(k==='setup')return setup();
+  if(k==='present')return present();
   if(k==='ask'){
     const R=s.ask,l=ids().filter(i=>s.role[i]==='vill'&&!s.dead[i]&&!anon(i)),n=slots();
     return`<h2>${T.as[R]||T.as.x(T[R])}</h2>${say(T.asay[R]||T.asay.x(T[R]))}<p class="hint">${T.ash}</p>${[...Array(n).keys()].map(j=>`<label class="nf" for="r${j}">${T[R]}${n>1?' '+(j+1):''}</label><input class="ri" id="r${j}" data-r="${j}" autocomplete="off" maxlength="40" placeholder="${s.inpI[j]!=null?nmE(s.inpI[j]):T.nameOf}" value="${esc(s.inp[j]||'')}">`).join('')}${l.length?`<h3>${T.tap}</h3><div class="g">${l.map(i=>{const on=s.inpI.includes(i)||(!!s.names[i]&&s.inp.some(x=>same(s.names[i],(x||'').trim())));return`<button class="c ${on?'on':''}" data-nm="${i}" aria-pressed="${on}"><span>${nmE(i)}</span></button>`}).join('')}</div>`:''}`;
@@ -261,7 +296,7 @@ function main(){
 }
 const rank=i=>s.hide?0:s.role[i]!=='vill'?['wolf','seer','witch','healer','hunter','amor'].indexOf(s.role[i]):s.mayor===i?6:7;
 function side(){
-  if(s.step==='setup')return'';
+  if(s.step==='setup'||s.step==='present')return'';
   const a=alive();return`<h2>${T.over}</h2><p>${T.alive(a.length,s.n)}</p>${s.role.includes('witch')?`<p class="dim">${T.pot(s.heal,s.poi)}</p>`:''}<div class="row"><button data-hide>${s.hide?T.show:T.hide}</button></div>
   ${ids().filter(i=>!anon(i)).sort((a,b)=>rank(a)-rank(b)||a-b).map(i=>`<button class="p ${s.dead[i]?'dead':''}" data-p="${i}">${s.hide?'':ic(s.role[i])}${s.mayor===i?ic('mayor'):''}<span>${nmE(i)}</span><small>${[s.mayor===i?T.mayor:'',!s.hide&&s.lovers.includes(i)?T.lov:'',s.hide||s.role[i]==='vill'?'':T[s.role[i]]].filter(Boolean).join(', ')}</small></button>`).join('')}${(()=>{const q=ids().filter(anon),z=q.filter(i=>!s.dead[i]);return q.length?`<button class="p" data-p="${z[0]??q[0]}">${s.hide?'':ic('vill')}<span>${T.ans}</span><small>${z.length} / ${q.length}</small></button>`:''})()}
   <h3>${T.log}</h3>${s.log.length?`<ul id="log">${s.log.map(l=>`<li><b>${l.d?T.day:T.night} ${l.r}:</b> ${baseE(l.i)}, ${T.why[l.why]}</li>`).join('')}</ul>`:`<p class="dim">${T.nolog}</p>`}`;
@@ -269,7 +304,7 @@ function side(){
 const isDay=()=>['dawn','elect','vote','verdict','hunt','heir'].includes(s.step)||(s.step==='end'&&s.win!=='W');
 function scene(){
   const v=$('scene'),w=v.clientWidth||800,H=210,d=isDay(),C=d?{sky:'#8fd3e8',h1:'#7fb069',h2:'#5b8f4d',h3:'#3f6f3b',wall:'#fff3d6',roof:'#b5442f',win:'#5a3a22',off:'#8b9a83',offr:'#6f7d69',disc:'#ffd23f'}:{sky:'#081d22',h1:'#123c44',h2:'#0e3037',h3:'#0a252b',wall:'#24525b',roof:'#3a7480',win:'#ffd76a',off:'#0c2a30',offr:'#081f24',disc:'#f6e9bf'};
-  const k=s.step==='ask'?s.ask:{hunt:'hunter',heir:'mayor',elect:'mayor',vote:'vill',end:s.win==='W'?'wolf':s.win==='L'?'amor':'vill'}[s.step]||(IC[s.step]?s.step:s.step==='setup'?'wolf':'');
+  const k=s.step==='ask'?s.ask:{hunt:'hunter',heir:'mayor',elect:'mayor',vote:'vill',end:s.win==='W'?'wolf':s.win==='L'?'amor':'vill'}[s.step]||(IC[s.step]?s.step:s.step==='setup'?'wolf':s.step==='present'?'vill':'');
   let o=`<rect width="${w}" height="${H}" fill="${C.sky}"/>`;if(!d)for(let i=0;i<34;i++)o+=`<circle cx="${(i*i*31.7+i*83+13)%w}" cy="${(i*53)%104+4}" r="${i%5?1:1.8}" fill="#dfe9d8"/>`;
   o+=`<circle cx="${w-72}" cy="58" r="46" fill="${C.disc}"/>`+(k?`<svg x="${w-100}" y="30" width="56" height="56" viewBox="0 0 48 48" fill="${d?'#5a2a0c':'#12343b'}" style="--ey:${d?'#ffd23f':'#ff6a50'}">${IC[k]}</svg>`:'');
   const rows=Math.min(3,Math.ceil(s.n/Math.max(4,Math.floor(w/(w>700?85:40))))||1),per=Math.ceil(s.n/rows);let n=0;
@@ -283,11 +318,11 @@ function scene(){
 }
 function render(top){
   T=L[s.lang];document.documentElement.lang=s.lang;document.body.className=isDay()?'day':'';
-  $('ttl').textContent=T.ttl;$('sub').textContent=['setup','end'].includes(s.step)?'':`${isDay()?T.day:T.night} ${s.r}`;
-  scene();$('main').innerHTML=main();$('side').innerHTML=side();$('side').hidden=s.step==='setup';$('cols').className='in'+(s.step==='setup'?'':' two');
+  $('ttl').textContent=T.ttl;$('sub').textContent=['setup','present','end'].includes(s.step)?'':`${isDay()?T.day:T.night} ${s.r}`;
+  scene();$('main').innerHTML=main();$('side').innerHTML=side();const pre=s.step==='setup'||s.step==='present';$('side').hidden=pre;$('cols').className='in'+(pre?'':' two');
   const b=$('next'),k=s.step,lk=limit()-s.sel.length,R=k==='ask';
   $('back').textContent=T.back;$('new').textContent=T.quit;$('back').hidden=!hist.length;b.disabled=false;b.textContent=T.next;
-  if(k==='setup'){b.textContent=T.start;b.disabled=!!$('main').querySelector('.res')}
+  if(pre){b.textContent=k==='setup'&&grp()?T.check:T.start;b.disabled=!!$('main').querySelector('[data-bad]')}
   if(R)btn();
   if((k==='amor'&&lives('amor'))||(k==='witch'&&s.pm))if(lk>0){b.disabled=true;b.textContent=T.left(lk)}
   if(['healer','wolf','elect','hunt','heir'].includes(k)&&!s.sel.length&&!(NIGHT.includes(k)&&!lives(k)))b.textContent=`${T.next}: ${T.none}`;
@@ -308,14 +343,23 @@ function dlg(i){
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const x=b.dataset;
   if(b.id==='next')return next();
-  if(b.id==='back'){if(hist.length){const h=s.hide,l=s.lang;clearInterval(clk);clk=0;tm=0;const nn=s.names;s=norm(JSON.parse(hist.pop()));if(!s.names.length&&s.step==='setup')s.names=nn.filter(Boolean);s.hide=h;s.lang=l;save(1)}return}
+  if(b.id==='back'){if(hist.length){const h=s.hide,l=s.lang;clearInterval(clk);clk=0;tm=0;const nn=s.names,ab=s.abs;s=norm(JSON.parse(hist.pop()));if(['setup','present'].includes(s.step)){s.abs=ab;syncN();if(!grp()&&!s.names.length)s.names=nn.filter(Boolean)}s.hide=h;s.lang=l;save(1)}return}
   if(x.lang){s.lang=x.lang;return save()}
   if(x.n){s.n=Math.min(40,Math.max(5,s.n+ +x.n));s.w=null;return save()}
   if(x.w){s.w=W()+ +x.w;return save()}
   if('rec'in x){s.w=null;return save()}
   if(x.opt){s.opt[x.opt]=!s.opt[x.opt];return save()}
   if('rev'in x){s.reveal=!s.reveal;return save()}
-  if('use'in x){const q=s.names.filter(Boolean);if(q.length>=5){s.n=Math.min(40,q.length);s.w=null}return save()}
+  if(x.gid!=null){s.gid=x.gid||null;s.abs=[];s.w=null;if(grp()){s.names=[];syncN()}else if(s.n<5)s.n=24;return save()}
+  if('gnew'in x)return editor();
+  if('gedit'in x)return editor(grp());
+  if('gknown'in x)return editor(null,s.names.filter(Boolean));
+  if('gforget'in x){s.names=[];return save()}
+  if(x.gsave!=null)return saveGroup(x.gsave);
+  if(x.gdel){if(b.dataset.sure){if(store(G.filter(g=>g.id!==x.gdel))){s.gid=null;s.abs=[];s.w=null;s.n=Math.max(5,s.n)}$('dlg').close();return save()}b.dataset.sure=1;b.textContent=T.gsure;return}
+  if('close'in x)return $('dlg').close();
+  if(x.ab){const q=grp().names[+x.ab];s.abs=s.abs.includes(q)?s.abs.filter(y=>y!==q):[...s.abs,q];syncN();return save()}
+  if('all'in x){s.abs=[];syncN();return save()}
   if('heal'in x){s.hl=!s.hl;s.pm=false;s.sel=[];return save()}
   if('pm'in x){s.pm=!s.pm;s.hl=false;s.sel=[];return save()}
   if(x.i!=null){const i=+x.i;
@@ -334,7 +378,7 @@ document.addEventListener('click',e=>{
   if('hide'in x){s.hide=!s.hide;return save()}
   if('force'in x){hist.push(JSON.stringify(s));s.force=true;s.win=null;after();return save(1)}
   if(b.id==='new'){$('dlg').innerHTML=`<h2>${T.rq}</h2><p>${T.rkh}</p><button class="go" data-rs="1">${T.rk}</button><button data-rs="2">${T.ra}</button><button data-rs="0">${T.rc}</button>`;return $('dlg').showModal()}
-  if(x.rs){$('dlg').close();if(x.rs==='0')return;const o=s;clearInterval(clk);clk=0;tm=0;hist=[];s={...fresh(),lang:o.lang};if(x.rs==='1')Object.assign(s,{n:o.n,w:o.w,opt:o.opt,reveal:o.reveal,hide:o.hide,names:o.names.filter(Boolean)});return save(1)}
+  if(x.rs){$('dlg').close();if(x.rs==='0')return;const o=s;clearInterval(clk);clk=0;tm=0;hist=[];s={...fresh(),lang:o.lang};if(x.rs==='1')Object.assign(s,{n:o.n,w:o.w,opt:o.opt,reveal:o.reveal,hide:o.hide,gid:o.gid,abs:o.abs,names:G.some(g=>g.id===o.gid)?[]:o.names.filter(Boolean)});syncN();return save(1)}
   if(x.p)return dlg(+x.p);
   if(x.done!=null){const i=+x.done;hist.push(JSON.stringify(s));const out=$('d-st').value==='0';s.names[i]=$('d-nm').value.trim();
     if(out&&!s.dead[i]){s.dead[i]={why:'m',r:s.r};s.log.push({i,why:'m',r:s.r,d:isDay()?1:0})}
@@ -342,7 +386,7 @@ document.addEventListener('click',e=>{
     if($('d-ro'))s.role[i]=$('d-ro').value;if($('d-ma').value==='1'){s.mayor=i;s.noMayor=false}else if(s.mayor===i)s.mayor=null;
     s.sel=s.sel.filter(j=>!s.dead[j]);$('dlg').close();return save()}
 });
-document.addEventListener('input',e=>{const t=e.target;if(t.id==='names'){s.names=t.value.split('\n').map(x=>x.trim().slice(0,40)).filter(Boolean).slice(0,40);keep()}
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='g-list')$('g-n').textContent=T.gcount(lines(t.value).length);
   if(t.dataset.r){const j=+t.dataset.r;s.inp=[...Array(slots())].map((_,q)=>s.inp[q]||'');s.inp[j]=t.value;keep();btn()}});
 document.addEventListener('keydown',e=>{const t=e.target;if(e.key!=='Enter')return;if(t.id==='add'){e.preventDefault();if(addName())save()}else if(t.dataset?.r){e.preventDefault();const f=$('r'+(+t.dataset.r+1));f?f.focus():t.blur()}});
 let lw=0;const ro=new ResizeObserver(()=>{const w=$('scene').clientWidth;if(w!==lw){lw=w;scene()}});ro.observe($('scene'));
